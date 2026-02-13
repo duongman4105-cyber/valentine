@@ -1,0 +1,585 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fbc2eb 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #5a2d3e;
+}
+
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: flex; }
+
+/* ===================================================
+   MÀN HÌNH 1: PHONG BÌ
+   =================================================== */
+#intro-screen {
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#intro-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.intro-content { text-align: center; z-index: 2; position: relative; }
+
+.intro-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    color: white;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+    animation: fadeInDown 1s ease;
+}
+
+.envelope-3d {
+    width: 320px; height: 220px;
+    margin: 0 auto;
+    position: relative;
+    cursor: pointer;
+    perspective: 1000px;
+    transition: transform 0.3s;
+    overflow: visible;
+}
+
+.envelope-3d:hover { transform: scale(1.03) translateY(-5px); }
+
+.env-body {
+    width: 100%; height: 100%;
+    background: linear-gradient(145deg, #fff0f3, #ffe4ec);
+    border-radius: 8px 8px 14px 14px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 15px 40px rgba(231, 60, 126, 0.25), 0 5px 15px rgba(0, 0, 0, 0.08), inset 0 -3px 8px rgba(231, 60, 126, 0.08);
+    overflow: visible;
+}
+
+.env-pattern {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 12px;
+    display: flex;
+    overflow: hidden;
+}
+
+.env-stripe {
+    flex: 1;
+    background: repeating-linear-gradient(-45deg, #ff6b8a, #ff6b8a 8px, #fff 8px, #fff 16px);
+    opacity: 0.6;
+}
+
+.env-flap {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 0;
+    z-index: 3;
+    transform-origin: top center;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.env-flap-inner {
+    width: 0; height: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 120px solid #ff7ea8;
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.1));
+}
+
+.envelope-3d.opened .env-flap { transform: rotateX(180deg); z-index: 0; }
+.envelope-3d.opened .env-body { z-index: 1; }
+
+.env-letter {
+    position: absolute;
+    top: 25px; left: 50%;
+    transform: translateX(-50%);
+    width: 270px; height: 170px;
+    background: white;
+    border-radius: 12px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s;
+    overflow: hidden;
+}
+
+.env-letter::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #ff6b8a, #d63384, #ff6b8a);
+    border-radius: 12px 12px 0 0;
+}
+
+.envelope-3d.opened .env-letter {
+    transform: translateX(-50%) translateY(-250px) scale(1.12);
+    box-shadow: 0 25px 60px rgba(214, 51, 132, 0.35);
+    z-index: 20;
+}
+
+.letter-content { text-align: center; padding: 20px; }
+.letter-icon { font-size: 2.5rem; display: block; margin-bottom: 10px; animation: heartbeat 1.2s infinite; }
+.letter-title { font-family: 'Dancing Script', cursive; font-size: 2rem; color: #d63384; margin-bottom: 8px; }
+.letter-sub { font-family: 'Quicksand', sans-serif; font-size: 0.95rem; color: #999; }
+
+.env-glow {
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    border-radius: 10px 10px 16px 16px;
+    z-index: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 107, 138, 0.6), transparent);
+    background-size: 200% 100%;
+    animation: glowSlide 2.5s linear infinite;
+    opacity: 0.7;
+}
+
+.envelope-3d.opened .env-glow { opacity: 0; }
+
+@keyframes glowSlide {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.intro-hint {
+    margin-top: 35px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.hint-hand { display: inline-block; animation: bounceHand 1s ease-in-out infinite; }
+
+@keyframes bounceHand {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.intro-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 100;
+    font-size: 1.2rem;
+    animation: particleFly 1.5s ease-out forwards;
+}
+
+@keyframes particleFly {
+    0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translate(var(--px), var(--py)) scale(0.3) rotate(360deg); }
+}
+
+/* ===================================================
+   MÀN HÌNH 2: TRÁI TIM LỚN
+   =================================================== */
+#heart-screen {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 50%, #fbc2eb 100%);
+    position: relative;
+    overflow: hidden;
+    gap: 15px;
+    padding: 20px;
+}
+
+#heart-bg-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart-screen-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    color: #d63384;
+    z-index: 2;
+    animation: fadeInDown 1s ease;
+    text-align: center;
+}
+
+.heart-scene {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 950px;
+    z-index: 2;
+}
+
+.side-photo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    animation: floatSide 3s ease-in-out infinite;
+}
+
+.side-photo.left-photo { animation-delay: 0s; }
+.side-photo.right-photo { animation-delay: 1.5s; }
+
+.photo-frame {
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(135deg, #ff6b8a, #d63384, #ff8e9e, #ffd700);
+    background-size: 300% 300%;
+    animation: borderGlow 4s ease infinite;
+    box-shadow: 0 8px 30px rgba(214, 51, 132, 0.3);
+}
+
+.photo-frame img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+}
+
+@keyframes borderGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.photo-label { font-family: 'Dancing Script', cursive; font-size: 1.4rem; color: #d63384; font-weight: 700; }
+
+@keyframes floatSide {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.heart-center { display: flex; flex-direction: column; align-items: center; }
+
+.big-heart-container {
+    position: relative;
+    width: 340px; height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+#heart-particles-canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+}
+
+.heart-days-section {
+    z-index: 2;
+    text-align: center;
+    animation: fadeInUp 1s ease 0.5s both;
+    transition: opacity 0.5s;
+}
+
+.days-badge { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+
+.heart-days-number {
+    font-family: 'Dancing Script', cursive;
+    font-size: 4rem;
+    font-weight: 700;
+    color: #d63384;
+    line-height: 1;
+    animation: heartbeat 1.2s infinite;
+}
+
+.heart-days-text { font-family: 'Dancing Script', cursive; font-size: 1.5rem; color: #e74c7a; }
+
+.photo-heart-container { display: none; z-index: 3; animation: fadeInUp 1s ease; margin: 20px 0; }
+.photo-heart-container.show { display: flex; justify-content: center; align-items: center; }
+
+.photo-heart-grid { position: relative; width: 500px; height: 480px; }
+
+.photo-tile {
+    position: absolute;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(214, 51, 132, 0.3);
+    opacity: 0;
+    animation: tileAppear 0.5s ease forwards;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+.photo-tile img { width: 100%; height: 100%; object-fit: cover; }
+
+@keyframes tileAppear {
+    from { opacity: 0; transform: scale(0) rotate(20deg); }
+    to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.auto-love-message {
+    width: 100%;
+    max-width: 650px;
+    overflow: hidden;
+    padding: 20px;
+    z-index: 3;
+    min-height: 100px;
+    display: none;
+}
+
+.auto-love-message.show { display: flex; justify-content: center; align-items: center; }
+
+.love-text-scroll {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+    padding: 25px 30px;
+    width: 100%;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.love-line {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #5a2d3e;
+    line-height: 1.6;
+    position: absolute;
+    width: 100%;
+    padding: 0 15px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+}
+
+.love-line.visible { opacity: 1; transform: translateY(0); }
+.love-line.fade-out { opacity: 0; transform: translateY(-20px); }
+
+.typing-cursor {
+    display: inline-block;
+    width: 2px; height: 1.4rem;
+    background: #d63384;
+    margin-left: 3px;
+    animation: blink 0.7s infinite;
+    vertical-align: middle;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.btn-continue {
+    padding: 16px 45px;
+    background: linear-gradient(135deg, #ff6b8a, #d63384);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 6px 25px rgba(214, 51, 132, 0.4);
+    transition: all 0.3s;
+    display: none;
+    animation: fadeInUp 0.5s ease;
+    margin-top: 15px;
+}
+
+.btn-continue.show { display: inline-block; }
+.btn-continue:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 35px rgba(214, 51, 132, 0.6); }
+
+.explode-particle { position: fixed; border-radius: 50%; pointer-events: none; z-index: 100; }
+
+@keyframes explodeOut {
+    0% { opacity: 1; transform: translate(0, 0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--ex), var(--ey)) scale(0); }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.15); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.1); }
+}
+
+/* ===================================================
+   RESPONSIVE
+   =================================================== */
+
+/* Tablet lớn & laptop nhỏ (1024px) */
+@media (max-width: 1024px) {
+    .heart-scene { gap: 35px; }
+    .big-heart-container { width: 300px; height: 300px; }
+    .photo-heart-grid { width: 440px; height: 420px; }
+    .photo-frame { width: 130px; height: 130px; }
+}
+
+/* Tablet (768px) */
+@media (max-width: 768px) {
+    .intro-title { font-size: 1.8rem; margin-bottom: 30px; }
+    .envelope-3d { width: 280px; height: 195px; }
+    .env-flap-inner { border-left-width: 140px; border-right-width: 140px; border-top-width: 108px; }
+    .env-letter { width: 240px; height: 150px; }
+    .envelope-3d.opened .env-letter { transform: translateX(-50%) translateY(-220px) scale(1.1); }
+    .letter-title { font-size: 1.6rem; }
+    .letter-icon { font-size: 2rem; }
+    .letter-sub { font-size: 0.85rem; }
+    .heart-screen-title { font-size: 2.2rem; }
+    .heart-scene { gap: 25px; }
+    .big-heart-container { width: 280px; height: 280px; }
+    .photo-frame { width: 120px; height: 120px; }
+    .heart-days-number { font-size: 3.2rem; }
+    .heart-days-text { font-size: 1.3rem; }
+    .photo-heart-grid { width: 400px; height: 380px; }
+    .love-line { font-size: 1.3rem; }
+    .love-text-scroll { padding: 20px; }
+}
+
+/* Mobile lớn (max 700px) - GIỮ LAYOUT NGANG */
+@media (max-width: 700px) {
+    #heart-screen { padding: 15px 10px; gap: 10px; }
+    .heart-scene { gap: 15px; }
+    .photo-frame { width: 80px; height: 80px; }
+    .photo-label { font-size: 1rem; }
+    .big-heart-container { width: 200px; height: 200px; }
+    .heart-screen-title { font-size: 1.6rem; }
+    .heart-days-number { font-size: 2.2rem; }
+    .heart-days-text { font-size: 1rem; }
+    .photo-heart-grid { width: min(340px, 90vw); height: min(330px, 85vw); }
+    .love-line { font-size: 1.1rem; }
+    .love-text-scroll { padding: 16px 12px; }
+    .auto-love-message { padding: 10px; min-height: 70px; }
+    .envelope-3d { width: 260px; height: 180px; }
+    .env-flap-inner { border-left-width: 130px; border-right-width: 130px; border-top-width: 100px; }
+    .env-letter { width: 220px; height: 140px; }
+    .envelope-3d.opened .env-letter { transform: translateX(-50%) translateY(-200px) scale(1.1); }
+    .btn-continue { padding: 13px 32px; font-size: 1rem; }
+}
+
+/* Mobile trung bình (max 480px) */
+@media (max-width: 480px) {
+    #heart-screen { padding: 10px 5px; gap: 8px; }
+    .intro-title { font-size: 1.4rem; margin-bottom: 22px; }
+    .intro-hint { font-size: 0.9rem; margin-top: 20px; }
+    .envelope-3d { width: min(230px, 70vw); height: min(160px, 48vw); }
+    .env-flap-inner { border-left-width: min(115px, 35vw); border-right-width: min(115px, 35vw); border-top-width: min(88px, 27vw); }
+    .env-letter { width: min(195px, 60vw); height: min(125px, 38vw); }
+    .envelope-3d.opened .env-letter { transform: translateX(-50%) translateY(-170px) scale(1.08); }
+    .letter-title { font-size: 1.3rem; }
+    .letter-icon { font-size: 1.6rem; margin-bottom: 5px; }
+    .letter-sub { font-size: 0.75rem; }
+    .letter-content { padding: 10px; }
+    .heart-screen-title { font-size: 1.4rem; }
+    .heart-scene { gap: 8px; }
+    .photo-frame { width: min(65px, 18vw); height: min(65px, 18vw); padding: 3px; }
+    .photo-label { font-size: 0.85rem; }
+    .big-heart-container { width: min(170px, 42vw); height: min(170px, 42vw); }
+    .heart-days-number { font-size: 1.8rem; }
+    .heart-days-text { font-size: 0.85rem; }
+    .heart-days-section { margin-top: 0; }
+    .photo-heart-grid { width: min(280px, 85vw); height: min(270px, 82vw); }
+    .love-line { font-size: 1rem; padding: 0 10px; }
+    .love-text-scroll { padding: 14px 10px; border-radius: 14px; min-height: 60px; }
+    .btn-continue { padding: 11px 28px; font-size: 0.9rem; }
+}
+
+/* Mobile rất nhỏ (max 360px) */
+@media (max-width: 360px) {
+    .intro-title { font-size: 1.2rem; margin-bottom: 18px; }
+    .intro-hint { font-size: 0.85rem; margin-top: 15px; gap: 5px; }
+    .envelope-3d { width: min(200px, 65vw); height: min(140px, 45vw); }
+    .env-flap-inner { border-left-width: min(100px, 32.5vw); border-right-width: min(100px, 32.5vw); border-top-width: min(78px, 25vw); }
+    .env-letter { width: min(170px, 55vw); height: min(110px, 35vw); }
+    .envelope-3d.opened .env-letter { transform: translateX(-50%) translateY(-150px) scale(1.05); }
+    .letter-title { font-size: 1.1rem; }
+    .letter-icon { font-size: 1.3rem; margin-bottom: 4px; }
+    .letter-sub { font-size: 0.7rem; }
+    .letter-content { padding: 6px; }
+    .heart-screen-title { font-size: 1.2rem; }
+    .heart-scene { gap: 5px; }
+    .photo-frame { width: min(55px, 16vw); height: min(55px, 16vw); padding: 2px; }
+    .photo-label { font-size: 0.75rem; }
+    .big-heart-container { width: min(150px, 40vw); height: min(150px, 40vw); }
+    .heart-days-number { font-size: 1.5rem; }
+    .heart-days-text { font-size: 0.75rem; }
+    .photo-heart-grid { width: min(230px, 80vw); height: min(220px, 77vw); }
+    .photo-tile { border-radius: 6px; border-width: 1px; }
+    .love-line { font-size: 0.9rem; }
+    .love-text-scroll { padding: 12px 8px; }
+    .btn-continue { padding: 10px 24px; font-size: 0.85rem; }
+}
+
+/* Landscape mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    #intro-screen { padding: 10px; }
+    .intro-title { font-size: 1.2rem; margin-bottom: 10px; }
+    .envelope-3d { width: 180px; height: 125px; }
+    .env-flap-inner { border-left-width: 90px; border-right-width: 90px; border-top-width: 70px; }
+    .env-letter { width: 150px; height: 90px; }
+    .envelope-3d.opened .env-letter { transform: translateX(-50%) translateY(-130px) scale(1.05); }
+    .letter-title { font-size: 1rem; }
+    .letter-icon { font-size: 1.2rem; margin-bottom: 3px; }
+    .letter-content { padding: 5px; }
+    .intro-hint { margin-top: 8px; font-size: 0.8rem; }
+    #heart-screen { padding: 8px; gap: 4px; }
+    .heart-screen-title { font-size: 1.3rem; }
+    .big-heart-container { width: 150px; height: 150px; }
+    .photo-frame { width: 55px; height: 55px; }
+    .photo-label { font-size: 0.8rem; }
+    .heart-days-number { font-size: 1.5rem; }
+    .heart-days-text { font-size: 0.75rem; }
+    .photo-heart-grid { width: 200px; height: 190px; }
+    .love-line { font-size: 0.85rem; }
+    .btn-continue { padding: 8px 20px; font-size: 0.8rem; }
+    .screen { min-height: auto; }
+}
+
+/* Fix cho iPhone SE và các thiết bị rất hẹp */
+@media (max-width: 320px) {
+    .envelope-3d { width: 180px; height: 125px; }
+    .env-flap-inner { border-left-width: 90px; border-right-width: 90px; border-top-width: 70px; }
+    .env-letter { width: 155px; height: 100px; }
+    .letter-title { font-size: 1rem; }
+    .big-heart-container { width: min(140px, 38vw); height: min(140px, 38vw); }
+    .photo-frame { width: min(45px, 14vw); height: min(45px, 14vw); }
+    .heart-scene { gap: 4px; }
+    .photo-heart-grid { width: min(210px, 75vw); height: min(200px, 72vw); }
+}

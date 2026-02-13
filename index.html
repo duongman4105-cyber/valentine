@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>💝 Happy Valentine's Day 💝</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ========== MÀN HÌNH 1: PHONG BÌ ========== -->
+    <div id="intro-screen" class="screen active">
+        <canvas id="intro-canvas"></canvas>
+        <div class="intro-content">
+            <h1 class="intro-title">💌 Bạn có 1 bức thư tình 💌</h1>
+            <div class="envelope-3d" id="envelope">
+                <!-- Nắp phong bì -->
+                <div class="env-flap">
+                    <div class="env-flap-inner"></div>
+                </div>
+                <!-- Thân phong bì -->
+                <div class="env-body">
+                    <!-- Hoa văn -->
+                    <div class="env-pattern">
+                        <div class="env-stripe"></div>
+                        <div class="env-stripe"></div>
+                        <div class="env-stripe"></div>
+                    </div>
+                </div>
+                <!-- Thư bên trong -->
+                <div class="env-letter" id="env-letter">
+                    <div class="letter-content">
+                        <span class="letter-icon">💖</span>
+                        <p class="letter-title">For You</p>
+                        <p class="letter-sub">Mở ra để xem điều bất ngờ...</p>
+                    </div>
+                </div>
+                <!-- Viền sáng -->
+                <div class="env-glow"></div>
+            </div>
+            <p class="intro-hint">
+                <span class="hint-hand">👆</span>
+                Chạm vào phong bì để mở
+            </p>
+        </div>
+    </div>
+
+    <!-- ========== MÀN HÌNH 2: TRÁI TIM LỚN ========== -->
+    <div id="heart-screen" class="screen">
+        <!-- Trái tim bay nền -->
+        <canvas id="heart-bg-canvas"></canvas>
+
+        <!-- Tiêu đề -->
+        <h1 class="heart-screen-title" id="heart-screen-title">Our Love Story 💕</h1>
+
+        <div class="heart-scene" id="heart-scene">
+            <!-- Ảnh bên trái -->
+            <div class="side-photo left-photo">
+                <div class="photo-frame">
+                    <img src="photo1.jpg" alt="Anh">
+                </div>
+                <span class="photo-label">Anh 💙</span>
+            </div>
+
+            <!-- Trái tim lớn + số ngày bên dưới -->
+            <div class="heart-center">
+                <div class="big-heart-container" id="big-heart-container">
+                    <canvas id="heart-particles-canvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Ảnh bên phải -->
+            <div class="side-photo right-photo">
+                <div class="photo-frame">
+                    <img src="photo2.jpg" alt="Em">
+                </div>
+                <span class="photo-label">Em 💖</span>
+            </div>
+        </div>
+
+        <!-- Số ngày yêu - tách riêng bên dưới -->
+        <div class="heart-days-section" id="heart-days-overlay">
+            <div class="days-badge">
+                <span class="heart-days-number" id="heart-days-number">0</span>
+                <span class="heart-days-text">ngày yêu nhau</span>
+            </div>
+        </div>
+
+        <!-- Trái tim ghép bằng ảnh (hiện sau khi nổ) -->
+        <div class="photo-heart-container" id="photo-heart-container">
+            <div class="photo-heart-grid" id="photo-heart-grid"></div>
+        </div>
+
+        <!-- Lời yêu thương auto typing -->
+        <div class="auto-love-message" id="auto-love-message">
+            <div class="love-text-scroll" id="love-text-scroll"></div>
+        </div>
+
+        
+
+    <script src="script.js"></script>
+</body>
+</html>
